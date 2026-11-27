@@ -21,7 +21,7 @@ while True:
     print("Bye!")
     break
 
-  prompt = f"Question: {question}\nAnswer:"
+  prompt = f"<|question|>{question}\n<|answer|>"
   print("GPT2:", end="", flush=True)
   try:
     _, ppl = gpt2.generate(prompt, generate_hook=lambda t: print(t, end="", flush=True), temperature=0.5)
