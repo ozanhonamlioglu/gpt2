@@ -218,6 +218,8 @@ def get_pythonQA():
         if len(clean_doc) < 20 or len(clean_code) > 600:
             continue
         summary = clean_doc.split(". ")[0].rstrip(".")
+        if not summary:
+            continue  # docstring has no usable first sentence (e.g. starts with ". ")
         # Pattern A: Ask for Python function + explanation
         pairs.append((
             f"Write a Python function to {summary[0].lower() + summary[1:]} and explain what it does.",
